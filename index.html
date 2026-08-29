@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Explore QA Study</title>
+<meta name="description" content="QA study archives by Ashakuzzaman Odree — QA Methodologies, Mobile Application Testing and Web Testing Checklist." />
+<style>
+  :root{
+    --bg:#000000;
+    --panel:#0a0a0a;
+    --panel-2:#0d0d0d;
+    --line:rgba(74,222,128,.18);
+    --line-soft:rgba(74,222,128,.10);
+    --text:#eafff2;
+    --muted:#8ea79a;
+    --accent:#4ade80;
+    --accent-2:#22e6a4;
+    --accent-3:#a3e635;
+    --glow:rgba(74,222,128,.35);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    min-height:100vh;
+    display:flex;flex-direction:column;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- decorative background ---------- */
+  .bg-fx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .shape{position:absolute;border:1.6px solid rgba(74,222,128,.24);opacity:.5;animation:float 14s ease-in-out infinite}
+  .shape.s1{width:70px;height:70px;border-radius:16px;top:16%;left:7%;transform:rotate(22deg)}
+  .shape.s2{width:44px;height:44px;border-radius:50%;top:70%;left:12%;animation-delay:-3s}
+  .shape.s3{width:90px;height:90px;border-radius:50%;top:24%;right:9%;animation-delay:-6s;border-color:rgba(163,230,53,.22)}
+  .shape.s4{width:36px;height:36px;border-radius:8px;bottom:22%;right:16%;transform:rotate(35deg);animation-delay:-9s}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(12deg)}}
+
+  .wrap{position:relative;z-index:1;width:100%;max-width:1140px;margin:0 auto;padding:0 22px}
+
+  /* ---------- hero ---------- */
+  main{flex:1 0 auto;padding:76px 0 96px}
+  .badge{
+    display:inline-flex;align-items:center;gap:9px;
+    padding:8px 16px;border-radius:999px;
+    background:rgba(74,222,128,.07);
+    border:1px solid var(--line);
+    color:var(--accent);
+    font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  }
+  .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+  h1{
+    margin:22px 0 0;
+    font-size:clamp(2.2rem,6.4vw,3.8rem);
+    line-height:1.1;font-weight:800;letter-spacing:-.02em;
+  }
+  h1 .grad{
+    background:linear-gradient(100deg,var(--accent) 0%,var(--accent-2) 50%,var(--accent-3) 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .lede{margin-top:18px;max-width:640px;color:var(--muted);font-size:clamp(1rem,2.4vw,1.1rem);line-height:1.7}
+  .hero{text-align:center;display:flex;flex-direction:column;align-items:center}
+
+  .rule{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:56px 0 44px}
+
+  /* ---------- buttons ---------- */
+  .btn-grid{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:26px;
+  }
+  .btn{
+    position:relative;
+    display:flex;flex-direction:column;justify-content:space-between;
+    min-height:236px;
+    padding:30px 28px;
+    border-radius:20px;
+    background:linear-gradient(160deg,var(--panel) 0%,var(--panel-2) 100%);
+    border:1px solid var(--line-soft);
+    color:var(--text);
+    text-decoration:none;
+    overflow:hidden;
+    transition:transform .28s cubic-bezier(.2,.8,.2,1),border-color .28s,box-shadow .28s;
+  }
+  .btn::before{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(140deg,rgba(74,222,128,.14),transparent 55%);
+    opacity:0;transition:opacity .3s;
+  }
+  .btn::after{
+    content:"";position:absolute;left:0;right:0;top:0;height:3px;
+    background:linear-gradient(90deg,var(--accent),var(--accent-2),var(--accent-3));
+    transform:scaleX(0);transform-origin:left;transition:transform .35s ease;
+  }
+  .btn:hover,.btn:focus-visible{
+    transform:translateY(-8px);
+    border-color:rgba(74,222,128,.55);
+    box-shadow:0 18px 44px -14px var(--glow),0 0 0 1px rgba(74,222,128,.12);
+    outline:none;
+  }
+  .btn:hover::before,.btn:focus-visible::before{opacity:1}
+  .btn:hover::after,.btn:focus-visible::after{transform:scaleX(1)}
+  .btn:active{transform:translateY(-3px)}
+
+  .btn-icon{
+    position:relative;z-index:1;
+    width:52px;height:52px;border-radius:14px;
+    display:grid;place-items:center;
+    background:rgba(74,222,128,.09);
+    border:1px solid var(--line);
+    color:var(--accent);
+  }
+  .btn-icon svg{width:26px;height:26px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .btn-body{position:relative;z-index:1;margin-top:22px}
+  .btn-title{font-size:1.25rem;font-weight:700;letter-spacing:-.01em}
+  .btn-sub{margin-top:8px;color:var(--muted);font-size:.92rem;line-height:1.55}
+  .btn-cta{
+    position:relative;z-index:1;margin-top:20px;
+    display:inline-flex;align-items:center;gap:8px;
+    color:var(--accent);font-weight:600;font-size:.9rem;letter-spacing:.02em;
+  }
+  .btn-cta span.arrow{transition:transform .28s}
+  .btn:hover .btn-cta span.arrow{transform:translateX(6px)}
+
+  /* ---------- footer ---------- */
+  footer{
+    position:relative;z-index:1;flex-shrink:0;
+    background:#000;
+    border-top:1px solid var(--line-soft);
+    overflow:hidden;
+  }
+  .foot-shape{position:absolute;opacity:.5;pointer-events:none;border:1.5px solid rgba(74,222,128,.16)}
+  .fs1{width:80px;height:80px;border-radius:24px;top:-34px;left:9%;transform:rotate(18deg)}
+  .fs2{width:66px;height:66px;border-radius:50%;bottom:-24px;right:22%}
+  .fs3{width:46px;height:46px;border-radius:50%;top:12px;right:12%}
+  .foot-inner{
+    position:relative;z-index:1;
+    display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap;
+    padding:36px 0;
+  }
+  .foot-name{font-size:1.32rem;font-weight:800;letter-spacing:-.01em}
+  .foot-role{margin-top:10px;color:var(--muted);font-size:.96rem}
+  .socials{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .socials a{
+    width:42px;height:42px;border-radius:12px;
+    display:grid;place-items:center;
+    color:var(--muted);
+    border:1px solid transparent;
+    transition:color .22s,background .22s,transform .22s,border-color .22s;
+  }
+  .socials a:hover,.socials a:focus-visible{
+    color:var(--accent);background:rgba(74,222,128,.1);
+    border-color:var(--line);transform:translateY(-3px);outline:none;
+  }
+  .socials svg{width:21px;height:21px;fill:currentColor}
+  .copy{color:var(--muted);font-size:.92rem}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .btn-grid{grid-template-columns:1fr;gap:20px}
+    .btn{min-height:auto}
+    main{padding:54px 0 70px}
+    .foot-inner{flex-direction:column;text-align:center;padding:34px 0;gap:22px}
+    .socials{justify-content:center}
+  }
+  @media (max-width:520px){
+    .wrap{padding:0 16px}
+    .btn{padding:24px 22px}
+    .rule{margin:40px 0 32px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-fx" aria-hidden="true">
+  <div class="shape s1"></div><div class="shape s2"></div><div class="shape s3"></div><div class="shape s4"></div>
+</div>
+
+<main>
+  <div class="wrap hero">
+    <span class="badge"><span class="dot"></span>QA Knowledge Hub</span>
+    <h1>Explore <span class="grad">QA Study</span></h1>
+    <p class="lede">Three complete, self-hosted reference sites on software quality assurance — methodologies, mobile application testing and the web testing checklist. Pick one to open it.</p>
+  </div>
+
+  <div class="wrap"><div class="rule"></div></div>
+
+  <div class="wrap">
+    <div class="btn-grid">
+
+      <a class="btn" href="https://qa-methodology.vercel.app/index.html" target="_blank" rel="noopener noreferrer">
+        <div class="btn-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-4"/><path d="M16 3h5v5"/><path d="M11 13 21 3"/><path d="M7 8h4M7 12h3M7 16h6"/></svg>
+        </div>
+        <div class="btn-body">
+          <div class="btn-title">QA Methodologies</div>
+          <p class="btn-sub">Manual functional testing foundations, processes and core methodology notes.</p>
+        </div>
+        <span class="btn-cta">Open site <span class="arrow">→</span></span>
+      </a>
+
+      <a class="btn" href="https://mobile-testing-seven.vercel.app/index.html" target="_blank" rel="noopener noreferrer">
+        <div class="btn-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/><path d="M9 5.5h6"/></svg>
+        </div>
+        <div class="btn-body">
+          <div class="btn-title">Mobile Application Testing</div>
+          <p class="btn-sub">Mobile testing CoE material — devices, platforms, and app-specific checks.</p>
+        </div>
+        <span class="btn-cta">Open site <span class="arrow">→</span></span>
+      </a>
+
+      <a class="btn" href="https://webtestingchecklist.vercel.app/index.html" target="_blank" rel="noopener noreferrer">
+        <div class="btn-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M2.5 9h19"/><path d="M6 6.5h.01M8.5 6.5h.01M11 6.5h.01"/><path d="m8 14.5 2 2 4-4"/></svg>
+        </div>
+        <div class="btn-body">
+          <div class="btn-title">Web Testing Checklist</div>
+          <p class="btn-sub">A practical, structured checklist for testing web applications end to end.</p>
+        </div>
+        <span class="btn-cta">Open site <span class="arrow">→</span></span>
+      </a>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <span class="foot-shape fs1" aria-hidden="true"></span>
+  <span class="foot-shape fs2" aria-hidden="true"></span>
+  <span class="foot-shape fs3" aria-hidden="true"></span>
+  <div class="wrap foot-inner">
+    <div>
+      <div class="foot-name">Ashakuzzaman Odree</div>
+      <div class="foot-role">Software QA Engineer | Problem Solver | Creative Technologist</div>
+    </div>
+
+    <nav class="socials" aria-label="Social links">
+      <a href="https://www.facebook.com/ashak.odree/" target="_blank" rel="noopener noreferrer" aria-label="Facebook" title="Facebook">
+        <svg viewBox="0 0 24 24"><path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5 3.66 9.15 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.77-3.91 1.09 0 2.24.2 2.24.2v2.46h-1.26c-1.24 0-1.63.78-1.63 1.57v1.89h2.78l-.44 2.91h-2.34V22C18.34 21.21 22 17.06 22 12.06Z"/></svg>
+      </a>
+      <a href="https://www.instagram.com/ashak_odree/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram">
+        <svg viewBox="0 0 24 24"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.8-.25-2.23-.41-.56-.22-.96-.48-1.38-.9-.42-.42-.68-.82-.9-1.38-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16Zm0 1.98c-3.14 0-3.51.01-4.75.07-1.15.05-1.77.24-2.18.4-.55.21-.94.47-1.35.88-.41.41-.67.8-.88 1.35-.16.41-.35 1.03-.4 2.18-.06 1.24-.07 1.61-.07 4.75s.01 3.51.07 4.75c.05 1.15.24 1.77.4 2.18.21.55.47.94.88 1.35.41.41.8.67 1.35.88.41.16 1.03.35 2.18.4 1.24.06 1.61.07 4.75.07s3.51-.01 4.75-.07c1.15-.05 1.77-.24 2.18-.4.55-.21.94-.47 1.35-.88.41-.41.67-.8.88-1.35.16-.41.35-1.03.4-2.18.06-1.24.07-1.61.07-4.75s-.01-3.51-.07-4.75c-.05-1.15-.24-1.77-.4-2.18a3.63 3.63 0 0 0-.88-1.35 3.63 3.63 0 0 0-1.35-.88c-.41-.16-1.03-.35-2.18-.4-1.24-.06-1.61-.07-4.75-.07Zm0 3.37a5.13 5.13 0 1 1 0 10.26 5.13 5.13 0 0 1 0-10.26Zm0 8.46a3.33 3.33 0 1 0 0-6.66 3.33 3.33 0 0 0 0 6.66Zm6.54-8.66a1.2 1.2 0 1 1-2.4 0 1.2 1.2 0 0 1 2.4 0Z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/ashak-odree/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.64h.05c.53-.95 1.83-1.95 3.76-1.95C21.6 8.69 22 11.1 22 14.2V21h-4v-6c0-1.43-.03-3.27-2-3.27-2 0-2.3 1.56-2.3 3.17V21h-4V9Z"/></svg>
+      </a>
+      <a href="https://twitter.com/ashak_odree" target="_blank" rel="noopener noreferrer" aria-label="Twitter / X" title="Twitter / X">
+        <svg viewBox="0 0 24 24"><path d="M17.7 3h3.3l-7.2 8.24L22.5 21h-6.6l-5.17-6.77L4.8 21H1.5l7.7-8.8L1.8 3h6.77l4.67 6.18L17.7 3Zm-1.16 16.06h1.83L7.55 4.84H5.58l10.96 14.22Z"/></svg>
+      </a>
+      <a href="https://www.youtube.com/channel/UCs8Y7diPmTt-yyjkv0k7SpQ" target="_blank" rel="noopener noreferrer" aria-label="YouTube" title="YouTube">
+        <svg viewBox="0 0 24 24"><path d="M23 12s0-3.4-.43-5.03a2.6 2.6 0 0 0-1.83-1.84C19.1 4.7 12 4.7 12 4.7s-7.1 0-8.74.43c-.9.24-1.6.95-1.83 1.84C1 8.6 1 12 1 12s0 3.4.43 5.03c.24.89.94 1.6 1.83 1.84 1.64.43 8.74.43 8.74.43s7.1 0 8.74-.43a2.6 2.6 0 0 0 1.83-1.84C23 15.4 23 12 23 12ZM9.75 15.27V8.73L15.5 12l-5.75 3.27Z"/></svg>
+      </a>
+      <a href="https://ashakuuzaman-odree.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Portfolio website" title="Portfolio">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 9h-3.03a15.6 15.6 0 0 0-1.2-5.42A8.03 8.03 0 0 1 18.9 11ZM12 4.04c.7.98 1.6 3.1 1.83 6.96h-3.66C10.4 7.14 11.3 5.02 12 4.04ZM9.33 5.58A15.6 15.6 0 0 0 8.13 11H5.1a8.03 8.03 0 0 1 4.23-5.42ZM5.1 13h3.03c.1 2.05.5 3.94 1.2 5.42A8.03 8.03 0 0 1 5.1 13Zm6.9 6.96c-.7-.98-1.6-3.1-1.83-6.96h3.66c-.23 3.86-1.13 5.98-1.83 6.96Zm2.67-1.54c.7-1.48 1.1-3.37 1.2-5.42h3.03a8.03 8.03 0 0 1-4.23 5.42Z"/></svg>
+      </a>
+    </nav>
+
+    <div class="copy">&copy; 2026 Ashakuzzaman Odree. All rights reserved.</div>
+  </div>
+</footer>
+
+</body>
+</html>
